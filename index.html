@@ -1,0 +1,1089 @@
+# collage.student.jambusar-
+information
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerPath Gujarat</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6ff;
+      color: #192344;
+    }
+    .app {
+      min-height: 100vh;
+      background: linear-gradient(135deg,#e2eeff,#f4eaff,#f8faff);
+    }
+    .dark {
+      background: #171a30;
+      color: #edf0ff;
+    }
+    header {
+      background: #ffffffd9;
+      border-bottom: 1px solid #dce1f5;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(12px);
+    }
+    .dark header, .dark .card, .dark input,
+    .dark select, .dark dialog {
+      background: #252942;
+      color: #edf0ff;
+      border-color: #424765;
+    }
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 22px;
+    }
+    .brand {
+      font-size: 26px;
+      font-weight: 800;
+      color: #4f46e5;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .between { justify-content: space-between; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 32px;
+      padding: 45px 0;
+    }
+    h1 {
+      font-size: clamp(38px,6vw,70px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      margin: 16px 0;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: clamp(28px,4vw,42px);
+      margin: 12px 0;
+      font-weight: 750;
+      letter-spacing: -1.5px;
+    }
+    h3 { font-size: 22px; margin: 12px 0; font-weight: 700; }
+    p { line-height: 1.65; }
+    .gradient {
+      background: linear-gradient(100deg,#2563eb,#9333ea);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .eyebrow {
+      color: #6366c9;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .card {
+      background: white;
+      border: 1px solid #dfe3f5;
+      border-radius: 24px;
+      padding: 25px;
+      box-shadow: 0 12px 35px #36458012;
+    }
+    .muted { opacity: .78; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 18px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform .18s, filter .18s;
+    }
+    button:hover { filter: brightness(1.06); }
+    .primary {
+      background: linear-gradient(110deg,#2563eb,#7c3aed);
+      color: white;
+      font-weight: bold;
+      padding: 13px 19px;
+      border-radius: 12px;
+    }
+    .secondary {
+      background: transparent;
+      color: inherit;
+      border: 1px solid #bfc7e5;
+      padding: 9px 13px;
+      border-radius: 10px;
+    }
+    .active {
+      background: #4f46e5;
+      color: white;
+      border-color: #4f46e5;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 13px 0 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cfd5eb;
+      background: white;
+      color: #192344;
+      border-radius: 11px;
+      font: inherit;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 30px;
+      background: #e6e5ff;
+      color: #4338ca;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .art {
+      background: linear-gradient(135deg,#2563eb,#7c3aed);
+      border-radius: 28px;
+      padding: 35px;
+      text-align: center;
+      color: white;
+      margin-top: 25px;
+    }
+    .art svg { width: 180px; max-width: 100%; }
+    .portrait {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 4px solid #c4b5fd;
+    }
+    .path {
+      text-align: left;
+      color: inherit;
+      width: 100%;
+    }
+    .path:hover { transform: translateY(-5px); }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 12px;
+    }
+    dialog {
+      border: 1px solid #d8dded;
+      border-radius: 22px;
+      padding: 25px;
+      width: min(650px,92vw);
+      max-height: 85vh;
+      margin: auto;
+    }
+    dialog::backdrop { background: #11152c88; }
+    a { color: #6253d4; text-decoration: underline; }
+    .dark a { color: #b7baff; }
+    .error { color: #c02642; }
+    .enter { animation: enter .3s ease-out; }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media(max-width:760px) {
+      .hero, .grid, .filters { grid-template-columns: 1fr; }
+      .container { padding: 15px; }
+      .hero { padding: 20px 0; }
+      .card { padding: 18px; }
+      header { position: static; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/plain" id="app-source">
+
+type Course = {
+  name: string;
+  level: string;
+  stream: string;
+  interest: string;
+  years: number;
+  fee: number;
+  eligibility: string;
+  subjects: string;
+  careers: string;
+  exam: string;
+  url: string;
+};
+
+const ACPC = "https://acpc.gujarat.gov.in/";
+const UNIVERSITY = "https://www.gujaratuniversity.ac.in/";
+const ITI = "https://iti.gujarat.gov.in/";
+const NEET = "https://neet.nta.nic.in/";
+const APPRENTICE = "https://www.apprenticeshipindia.gov.in/";
+
+const raw = [
+  ["Class 11 Science","10th","Science","Science",2,15000,
+   "10th pass; school criteria apply",
+   "Physics, Chemistry, Maths or Biology",
+   "Further science studies","School admission",UNIVERSITY],
+
+  ["Class 11 Commerce","10th","Commerce","Business",2,12000,
+   "10th pass","Accounts, Economics, Business",
+   "BCom, BBA","School admission",UNIVERSITY],
+
+  ["Class 11 Arts","10th","Arts","Creative",2,12000,
+   "10th pass","History, Languages, Sociology",
+   "BA, Law, Design","School admission",UNIVERSITY],
+
+  ["Polytechnic Diploma","10th","Science","Technology",3,25000,
+   "10th pass; current admission rules apply",
+   "Engineering fundamentals, Practical labs",
+   "Diploma engineer, Technician","Gujarat diploma admission",ACPC],
+
+  ["ITI Electrician","10th","ITI","Technology",2,12000,
+   "Usually 10th with Maths and Science",
+   "Electrical theory, Practical training",
+   "Electrician, Technician","State ITI admission",ITI],
+
+  ["ITI COPA","10th","ITI","Technology",1,10000,
+   "Usually 10th pass",
+   "Computer applications, Office tools",
+   "Computer operator, IT support","State ITI admission",ITI],
+
+  ["BE / BTech","12th","Science","Technology",4,90000,
+   "12th with required science subjects and applicable marks",
+   "Engineering maths, Programming or branch subjects",
+   "Engineer, Technical specialist","GUJCET / JEE Main where applicable",ACPC],
+
+  ["BCA","12th","Any","Technology",3,45000,
+   "12th pass; university subject and duration rules vary",
+   "Programming, Databases, Web development",
+   "Software developer, IT support","University admission",UNIVERSITY],
+
+  ["BSc","12th","Science","Science",3,25000,
+   "12th with relevant subjects",
+   "Subject-specific science and practicals",
+   "Lab assistant, Higher studies","University admission",UNIVERSITY],
+
+  ["BCom","12th","Commerce","Business",3,18000,
+   "12th pass; university rules apply",
+   "Accounting, Economics, Taxation",
+   "Accounts assistant, Finance roles","University admission",UNIVERSITY],
+
+  ["BA","12th","Arts","Creative",3,18000,
+   "12th pass; university rules apply",
+   "Languages, Humanities, Social sciences",
+   "Writing, Administration, Higher studies","University admission",UNIVERSITY],
+
+  ["BBA","12th","Any","Business",3,65000,
+   "12th pass; institution criteria apply",
+   "Management, Marketing, Finance",
+   "Business operations, Marketing","University admission",UNIVERSITY],
+
+  ["MBBS","12th","Science","Healthcare",5.5,500000,
+   "Required PCB, English, age and NEET criteria apply",
+   "Anatomy, Medicine, Clinical training",
+   "Doctor after required registration","NEET UG",NEET],
+
+  ["BSc Nursing","12th","Science","Healthcare",4,70000,
+   "Usually 12th PCB and English; verify current criteria",
+   "Nursing, Anatomy, Clinical practice",
+   "Registered nurse after required registration",
+   "Institution or state process",
+   "https://www.indiannursingcouncil.org/"],
+
+  ["BPharm","12th","Science","Healthcare",4,85000,
+   "12th with required Physics, Chemistry and Maths or Biology",
+   "Pharmacology, Chemistry, Pharmaceutics",
+   "Pharmacy, Pharmaceutical industry",
+   "State or institution process",ACPC],
+
+  ["Integrated Law","12th","Any","Business",5,85000,
+   "12th pass with applicable minimum marks",
+   "Constitutional law, Legal research",
+   "Legal practice after required enrolment",
+   "CLAT or university process where applicable",
+   "https://consortiumofnlus.ac.in/"],
+
+  ["BSc Agriculture","12th","Science","Science",4,40000,
+   "Relevant 12th science subjects; university rules vary",
+   "Agronomy, Soil science, Crop science",
+   "Agribusiness, Agriculture roles",
+   "State or university process","https://icar.org.in/"],
+
+  ["BDes","12th","Any","Creative",4,120000,
+   "12th pass; institute-specific selection",
+   "Design studio, Visual communication",
+   "Product designer, Communication designer",
+   "UCEED or institute exam where applicable",
+   "https://www.uceed.iitb.ac.in/"],
+
+  ["Trade Apprenticeship","ITI","ITI","Technology",1,0,
+   "Trade, age and employer requirements vary",
+   "Workplace training in selected trade",
+   "Trade technician, Skilled worker",
+   "Employer selection",APPRENTICE],
+
+  ["Advanced Trade Training","ITI","ITI","Technology",1,15000,
+   "Relevant ITI trade or equivalent; provider rules vary",
+   "Trade specialization, Practical work",
+   "Technician roles","Provider admission",
+   "https://bharatskills.gov.in/"],
+
+  ["Diploma Lateral Entry","ITI","ITI","Technology",2,25000,
+   "Eligible ITI qualifications and trades only",
+   "Engineering subjects and practicals",
+   "Diploma technician, Further study",
+   "State lateral entry process",ACPC]
+];
+
+const courses: Course[] = raw.map(
+  ([name,level,stream,interest,years,fee,
+    eligibility,subjects,careers,exam,url]: any) =>
+  ({name,level,stream,interest,years,fee,
+    eligibility,subjects,careers,exam,url})
+);
+
+const translations: any = {
+  en: {
+    pages:["Login","About Me","Qualification","Explorer","Guidance"],
+    title:"Your career starts here",
+    subtitle:"Explore study options after 10th, 12th and ITI.",
+    login:"Login", signup:"Sign up",
+    explore:"Explore Career Options",
+    qualification:"Select your qualification",
+    guidance:"Personalized Career Guidance"
+  },
+  gu: {
+    pages:["લૉગિન","મારા વિશે","લાયકાત","કોર્સ શોધો","માર્ગદર્શન"],
+    title:"તમારી કારકિર્દીની શરૂઆત અહીંથી",
+    subtitle:"ધોરણ 10, 12 અને ITI પછીના અભ્યાસ વિકલ્પો શોધો.",
+    login:"લૉગિન", signup:"નોંધણી",
+    explore:"કારકિર્દી વિકલ્પો જુઓ",
+    qualification:"લાયકાત પસંદ કરો",
+    guidance:"વ્યક્તિગત માર્ગદર્શન"
+  },
+  hi: {
+    pages:["लॉगिन","परिचय","योग्यता","कोर्स खोजें","मार्गदर्शन"],
+    title:"आपके करियर की शुरुआत यहाँ से",
+    subtitle:"10वीं, 12वीं और ITI के बाद पढ़ाई के विकल्प खोजें।",
+    login:"लॉगिन", signup:"पंजीकरण",
+    explore:"करियर विकल्प देखें",
+    qualification:"योग्यता चुनें",
+    guidance:"व्यक्तिगत करियर मार्गदर्शन"
+  }
+};
+
+function read(key: string, fallback: any) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key: string, value: any) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+async function passwordHash(password: string, salt: string) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(password),
+    "PBKDF2", false, ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits({
+    name:"PBKDF2",
+    salt:encoder.encode(salt),
+    iterations:210000,
+    hash:"SHA-256"
+  }, key, 256);
+  return Array.from(new Uint8Array(bits),
+    x => x.toString(16).padStart(2,"0")).join("");
+}
+
+function randomCode() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)),
+    x => x.toString(16).padStart(2,"0")).join("");
+}
+
+function App() {
+  const [page,setPage] = React.useState(0);
+  const [language,setLanguage] = React.useState("en");
+  const [dark,setDark] = React.useState(() => read("dark",false));
+  const [user,setUser] = React.useState("");
+  const [mode,setMode] = React.useState("login");
+  const [name,setName] = React.useState("");
+  const [email,setEmail] = React.useState("");
+  const [password,setPassword] = React.useState("");
+  const [code,setCode] = React.useState("");
+  const [message,setMessage] = React.useState("");
+  const [qualification,setQualification] = React.useState("All");
+  const [stream,setStream] = React.useState("All");
+  const [interest,setInterest] = React.useState("All");
+  const [fee,setFee] = React.useState("All");
+  const [duration,setDuration] = React.useState("All");
+  const [search,setSearch] = React.useState("");
+  const [favorites,setFavorites] = React.useState<string[]>([]);
+  const [compare,setCompare] = React.useState<string[]>([]);
+  const [savedOnly,setSavedOnly] = React.useState(false);
+  const [detail,setDetail] = React.useState<any>(null);
+  const [results,setResults] = React.useState<Course[]|null>(null);
+  const [profile,setProfile] = React.useState<any>({
+    qualification:"12th", marks:"", interest:"Technology",
+    subjects:"", budget:"100000", goal:""
+  });
+
+  const dialog = React.useRef<any>(null);
+  const t = translations[language];
+
+  React.useEffect(() => {
+    if (detail && !dialog.current.open) dialog.current.showModal();
+  },[detail]);
+
+  function go(n: number) {
+    setPage(n);
+    setMessage("");
+    window.scrollTo(0,0);
+  }
+
+  async function authenticate(e: any) {
+    e.preventDefault();
+    setMessage("");
+    try {
+      const mail = email.trim().toLowerCase();
+      const accounts = read("accounts",{});
+
+      if (mode === "signup") {
+        if (accounts[mail]) throw Error("Email already registered.");
+        if (password.length < 8) throw Error("Use at least 8 characters.");
+
+        const salt = randomCode();
+        const recovery = randomCode();
+
+        accounts[mail] = {
+          name:name.trim(),
+          salt,
+          hash:await passwordHash(password,salt),
+          recovery:await passwordHash(recovery,salt)
+        };
+
+        save("accounts",accounts);
+        setCode(recovery);
+        setMode("recovery");
+        setPassword("");
+        return;
+      }
+
+      if (mode === "reset") {
+        const a = accounts[mail];
+        if (!a || await passwordHash(code,a.salt) !== a.recovery)
+          throw Error("Invalid email or recovery code.");
+        if (password.length < 8) throw Error("Use at least 8 characters.");
+        a.hash = await passwordHash(password,a.salt);
+        save("accounts",accounts);
+        setMode("login");
+        setPassword("");
+        setCode("");
+        setMessage("Password updated. Please log in.");
+        return;
+      }
+
+      const a = accounts[mail];
+      if (!a || await passwordHash(password,a.salt) !== a.hash)
+        throw Error("Email or password is incorrect.");
+
+      setUser(mail);
+      setFavorites(read("favorites-"+mail,[]));
+      setProfile(read("profile-"+mail,profile));
+      setPassword("");
+      go(1);
+    } catch(err: any) {
+      setMessage(err.message || "Account features require localhost or HTTPS.");
+    }
+  }
+
+  function logout() {
+    setUser("");
+    setFavorites([]);
+    setCompare([]);
+    setResults(null);
+    setPassword("");
+    setMode("login");
+    go(0);
+  }
+
+  function favorite(name: string) {
+    const next = favorites.includes(name)
+      ? favorites.filter(x => x !== name)
+      : [...favorites,name];
+    setFavorites(next);
+    save("favorites-"+user,next);
+  }
+
+  function compareCourse(name: string) {
+    if (compare.includes(name)) {
+      setCompare(compare.filter(x => x !== name));
+    } else if (compare.length < 3) {
+      setCompare([...compare,name]);
+    } else {
+      setMessage("You can compare up to 3 courses.");
+    }
+  }
+
+  function chooseQualification(q: string) {
+    setQualification(q);
+    setStream("All");
+    setInterest("All");
+    setFee("All");
+    setDuration("All");
+    setSearch("");
+    setSavedOnly(false);
+    go(3);
+  }
+
+  function recommend(e: any) {
+    e.preventDefault();
+    const matches = courses.filter(c =>
+      c.level === profile.qualification &&
+      c.fee <= Number(profile.budget)
+    );
+    const score = (c: Course) => {
+      let n = c.interest === profile.interest ? 3 : 0;
+      if (profile.subjects &&
+          (c.subjects+" "+c.name).toLowerCase()
+          .includes(profile.subjects.toLowerCase())) n++;
+      if (profile.goal &&
+          (c.careers+" "+c.name).toLowerCase()
+          .includes(profile.goal.toLowerCase())) n++;
+      return n;
+    };
+    setResults(matches.sort((a,b) => score(b)-score(a)));
+    save("profile-"+user,profile);
+  }
+
+  const filtered = courses.filter(c =>
+    (qualification === "All" || c.level === qualification) &&
+    (stream === "All" || c.stream === stream) &&
+    (interest === "All" || c.interest === interest) &&
+    (fee === "All" || c.fee <= Number(fee)) &&
+    (duration === "All" || c.years <= Number(duration)) &&
+    c.name.toLowerCase().includes(search.toLowerCase()) &&
+    (!savedOnly || favorites.includes(c.name))
+  );
+
+  function select(label: string,value: string,
+                  setter: any,options: string[]) {
+    return <div>
+      <label>{label}</label>
+      <select value={value}
+        onChange={e => setter(e.target.value)}>
+        {options.map(o => <option key={o}>{o}</option>)}
+      </select>
+    </div>;
+  }
+
+  function courseInfo(c: Course) {
+    return <div>
+      <h3>{c.name}</h3>
+      <p><b>Eligibility</b> · {c.eligibility}</p>
+      <p><b>Duration</b> · {c.years} years</p>
+      <p><b>Subjects</b> · {c.subjects}</p>
+      <p><b>Entrance / admission</b> · {c.exam}</p>
+      <p><b>Career options</b> · {c.careers}</p>
+      <p><b>Estimated annual tuition</b> · {
+        c.fee ? "₹"+c.fee.toLocaleString("en-IN")
+              : "Stipend and terms vary"
+      }</p>
+      <a href={c.url} target="_blank" rel="noreferrer">
+        Official information ↗
+      </a>
+    </div>;
+  }
+
+  return <div className={"app "+(dark?"dark":"")}>
+    <header>
+      <div className="container">
+        <div className="row between">
+          <div className="brand">✦ CareerPath Gujarat</div>
+          <div className="row">
+            <select style={{width:"auto"}}
+              value={language}
+              onChange={e => setLanguage(e.target.value)}>
+              <option value="en">English</option>
+              <option value="gu">ગુજરાતી</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+            <button className="secondary"
+              onClick={() => {
+                setDark(!dark);
+                save("dark",!dark);
+              }}>
+              {dark?"☀ Light":"☾ Dark"}
+            </button>
+            {user && <button className="secondary"
+              onClick={logout}>Log out</button>}
+          </div>
+        </div>
+
+        <nav className="row" style={{marginTop:15}}>
+          {t.pages.map((p: string,i: number) =>
+            <button key={i}
+              className={"secondary "+(page===i?"active":"")}
+              onClick={() => {
+                if (i===0 || user) go(i);
+                else {
+                  go(0);
+                  setMessage("Please log in to continue.");
+                }
+              }}>
+              {i+1}. {p}
+            </button>
+          )}
+        </nav>
+      </div>
+    </header>
+
+    <main className="container">
+
+      {/* PAGE 1 — LOGIN AND REGISTRATION */}
+      {page===0 && <section className="hero enter">
+        <div>
+          <div className="eyebrow">Gujarat Student Career Guide</div>
+          <h1 className="gradient">{t.title}</h1>
+          <p className="muted" style={{fontSize:20}}>
+            {t.subtitle}
+          </p>
+          <div className="row">
+            <span className="badge">After 10th</span>
+            <span className="badge">After 12th</span>
+            <span className="badge">After ITI</span>
+          </div>
+          <div className="art">
+            <svg viewBox="0 0 200 150">
+              <rect x="20" y="108" width="160"
+                height="25" rx="6" fill="#c4b5fd"/>
+              <rect x="30" y="82" width="145"
+                height="23" rx="6" fill="#93c5fd"/>
+              <path d="M28 54 L100 22 L174 54 L100 85 Z"
+                fill="#171b50"/>
+              <path d="M58 67 V87 Q100 111 144 87 V67
+                L100 86 Z" fill="#29275c"/>
+              <path d="M100 54 L157 68 V93"
+                fill="none" stroke="#fcd34d" strokeWidth="4"/>
+              <circle cx="157" cy="96" r="6" fill="#fcd34d"/>
+            </svg>
+            <h3>Learn · Explore · Grow</h3>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="eyebrow">Student Account</div>
+          <h2>{
+            mode==="signup"?t.signup:
+            mode==="reset"?"Reset Password":
+            mode==="recovery"?"Save Recovery Code":t.login
+          }</h2>
+
+          {mode==="recovery" ? <>
+            <p>Keep this recovery code private and safe.</p>
+            <p style={{overflowWrap:"anywhere"}}><b>{code}</b></p>
+            <button className="primary"
+              onClick={() => {
+                setCode("");
+                setMode("login");
+              }}>I saved it</button>
+          </> : <form onSubmit={authenticate}>
+            {mode==="signup" && <>
+              <label>Student Name</label>
+              <input required value={name}
+                onChange={e=>setName(e.target.value)}
+                placeholder="Enter your name"/>
+            </>}
+
+            <label>Email</label>
+            <input type="email" required value={email}
+              onChange={e=>setEmail(e.target.value)}
+              placeholder="student@example.com"/>
+
+            <label>Password</label>
+            <input type="password" required value={password}
+              minLength={mode==="login"?1:8}
+              onChange={e=>setPassword(e.target.value)}
+              placeholder="Enter password"/>
+
+            {mode==="reset" && <>
+              <label>Recovery Code</label>
+              <input required value={code}
+                onChange={e=>setCode(e.target.value)}/>
+            </>}
+
+            {message && <p className="error" role="status">
+              {message}
+            </p>}
+
+            <button className="primary"
+              style={{width:"100%",marginTop:20}}>
+              {mode==="signup"?t.signup:
+               mode==="reset"?"Reset Password":t.login}
+            </button>
+
+            <div className="row" style={{marginTop:15}}>
+              <button type="button" className="secondary"
+                onClick={()=>{
+                  setMode(mode==="login"?"signup":"login");
+                  setMessage("");
+                }}>
+                {mode==="login"?t.signup:t.login}
+              </button>
+              {mode==="login" && <button type="button"
+                className="secondary"
+                onClick={()=>{
+                  setMode("reset");
+                  setMessage("");
+                }}>Forgot password?</button>}
+            </div>
+          </form>}
+
+          <p className="muted" style={{fontSize:12}}>
+            Local demonstration account. Use localhost or HTTPS.
+          </p>
+        </div>
+      </section>}
+
+      {/* PAGE 2 — ABOUT ME */}
+      {page===1 && <section className="enter">
+        <div className="hero">
+          <div>
+            <div className="eyebrow">About the Creator</div>
+            <h1>Hello, I am <span className="gradient">
+              Patel Prem
+            </span></h1>
+            <p className="muted" style={{fontSize:20}}>
+              I am a Computer Engineer. I created this website
+              to provide career guidance to students and help
+              them explore study options after 10th, 12th and ITI.
+            </p>
+            <button className="primary"
+              onClick={()=>go(2)}>
+              {t.explore} →
+            </button>
+          </div>
+          <div className="card" style={{textAlign:"center"}}>
+            <img src="prem.jpg" alt="Patel Prem"
+              className="portrait"
+              onError={e=>{
+                e.currentTarget.style.display="none";
+                (e.currentTarget.nextElementSibling as HTMLElement)
+                  .style.display="grid";
+              }}/>
+            <div style={{
+              display:"none",placeItems:"center",
+              width:200,height:200,margin:"auto",
+              borderRadius:24,background:"#6366f1",
+              color:"white",fontSize:60,fontWeight:800
+            }}>PP</div>
+            <h2>Patel Prem</h2>
+            <span className="badge">Computer Engineer</span>
+          </div>
+        </div>
+        <div className="card">
+          <h2>Our Mission</h2>
+          <p className="muted">
+            Help students in Gujarat and across India discover
+            study pathways, compare courses and make informed
+            career decisions.
+          </p>
+        </div>
+      </section>}
+
+      {/* PAGE 3 — SELECT QUALIFICATION */}
+      {page===2 && <section className="enter"
+        style={{padding:"30px 0"}}>
+        <div className="eyebrow">Choose Your Pathway</div>
+        <h2>{t.qualification}</h2>
+        <p className="muted">
+          Select your last completed qualification.
+        </p>
+        <div className="grid">
+          {[
+            ["10th","School streams, diplomas and ITI training"],
+            ["12th","Degrees in Science, Commerce and Arts"],
+            ["ITI","Apprenticeships and advanced technical study"]
+          ].map(([q,description],i)=>
+            <button key={q} className="card path"
+              onClick={()=>chooseQualification(q)}>
+              <span className="badge">0{i+1}</span>
+              <h2>After {q}</h2>
+              <p className="muted">{description}</p>
+              <b>Explore options →</b>
+            </button>
+          )}
+        </div>
+        <button className="primary" style={{marginTop:20}}
+          onClick={()=>chooseQualification("All")}>
+          Browse All Courses
+        </button>
+      </section>}
+
+      {/* PAGE 4 — COURSE EXPLORER */}
+      {page===3 && <section className="enter"
+        style={{padding:"25px 0"}}>
+        <div className="eyebrow">Course Catalogue</div>
+        <h2>Course & Career Explorer</h2>
+
+        <div className="card">
+          <label>Search Courses</label>
+          <input value={search}
+            onChange={e=>setSearch(e.target.value)}
+            placeholder="Search BCA, Nursing, Diploma..."/>
+
+          <div className="filters">
+            {select("Qualification",qualification,
+              setQualification,["All","10th","12th","ITI"])}
+            {select("Stream",stream,setStream,
+              ["All","Science","Commerce","Arts","Any","ITI"])}
+            {select("Interest",interest,setInterest,
+              ["All","Technology","Business","Creative",
+               "Healthcare","Science"])}
+            {select("Annual Fees Up To ₹",fee,setFee,
+              ["All","25000","50000","100000","500000"])}
+            {select("Duration Up To",duration,setDuration,
+              ["All","1","2","3","4","5","6"])}
+          </div>
+
+          <div className="row" style={{marginTop:18}}>
+            <button className="secondary"
+              onClick={()=>setSavedOnly(!savedOnly)}>
+              {savedOnly?"Show All":"★ Favorites"}
+            </button>
+            <button className="secondary"
+              onClick={()=>setDetail({
+                comparison:compare
+              })} disabled={!compare.length}>
+              Compare ({compare.length}/3)
+            </button>
+            <button className="secondary"
+              onClick={()=>chooseQualification("All")}>
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <p className="muted" style={{fontSize:13}}>
+          Fees are illustrative annual estimates.
+          Confirm eligibility and actual fees with the institution.
+        </p>
+
+        {message && <p className="error">{message}</p>}
+
+        <div className="grid">
+          {filtered.map(c=>
+            <div className="card" key={c.name}>
+              <span className="badge">After {c.level}</span>
+              <h3>{c.name}</h3>
+              <p className="muted">
+                {c.stream} · {c.years} years
+              </p>
+              <p className="muted">{c.eligibility}</p>
+              <div className="row">
+                <button className="primary"
+                  onClick={()=>setDetail(c)}>Details</button>
+                <button className="secondary"
+                  onClick={()=>favorite(c.name)}>
+                  {favorites.includes(c.name)?"★ Saved":"☆ Save"}
+                </button>
+                <button className="secondary"
+                  onClick={()=>compareCourse(c.name)}>
+                  {compare.includes(c.name)?"− Compare":"+ Compare"}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {!filtered.length && <p>
+          No courses found. Try changing your filters.
+        </p>}
+      </section>}
+
+      {/* PAGE 5 — PERSONALIZED GUIDANCE */}
+      {page===4 && <section className="enter"
+        style={{padding:"25px 0"}}>
+        <div className="eyebrow">Your Study Planner</div>
+        <h2>{t.guidance}</h2>
+
+        <form className="card" onSubmit={recommend}>
+          <div className="filters">
+            {select("Qualification",profile.qualification,
+              (v:string)=>setProfile({
+                ...profile,qualification:v
+              }),["10th","12th","ITI"])}
+
+            <div>
+              <label>Marks (%)</label>
+              <input type="number" min="0" max="100"
+                required value={profile.marks}
+                onChange={e=>setProfile({
+                  ...profile,marks:e.target.value
+                })}/>
+            </div>
+
+            {select("Interest",profile.interest,
+              (v:string)=>setProfile({
+                ...profile,interest:v
+              }),["Technology","Business","Creative",
+                  "Healthcare","Science"])}
+
+            <div>
+              <label>Favourite Subjects</label>
+              <input value={profile.subjects}
+                onChange={e=>setProfile({
+                  ...profile,subjects:e.target.value
+                })}
+                placeholder="Maths, Programming"/>
+            </div>
+
+            <div>
+              <label>Annual Budget ₹</label>
+              <input type="number" min="0" required
+                value={profile.budget}
+                onChange={e=>setProfile({
+                  ...profile,budget:e.target.value
+                })}/>
+            </div>
+
+            <div>
+              <label>Career Goal</label>
+              <input value={profile.goal}
+                onChange={e=>setProfile({
+                  ...profile,goal:e.target.value
+                })}
+                placeholder="Software developer"/>
+            </div>
+          </div>
+
+          <button className="primary"
+            style={{marginTop:20}}>
+            Recommend Courses
+          </button>
+        </form>
+
+        {results && <>
+          <h2>Suggested Pathways</h2>
+          <p className="muted">
+            Ranked by qualification, estimated budget and
+            matching interests or keywords. Check official
+            minimum marks and subject requirements.
+          </p>
+
+          {!results.length && <p>
+            No matches within your selected budget.
+          </p>}
+
+          {results.map(c=>
+            <div className="card" key={c.name}
+              style={{marginBottom:14}}>
+              <h3>{c.name}</h3>
+              <p>
+                <b>Career pathway</b> · {c.careers}
+              </p>
+              <p className="muted">{c.eligibility}</p>
+              <div className="row">
+                <button className="secondary"
+                  onClick={()=>setDetail(c)}>
+                  Check Eligibility
+                </button>
+                <button className="primary"
+                  onClick={()=>favorite(c.name)}>
+                  {favorites.includes(c.name)
+                    ?"★ Saved":"Save Recommendation"}
+                </button>
+              </div>
+            </div>
+          )}
+        </>}
+      </section>}
+
+      <footer className="muted"
+        style={{padding:"35px 0",fontSize:13}}>
+        © CareerPath Gujarat · Student Career Guidance
+        <br/>
+        English, Gujarati and Hindi navigation supported.
+        Course descriptions are in English.
+      </footer>
+    </main>
+
+    {/* COURSE DETAILS AND COMPARISON MODAL */}
+    <dialog ref={dialog} onClose={()=>setDetail(null)}>
+      <div className="row between">
+        <h2>{detail?.comparison?"Compare Courses":"Course Details"}</h2>
+        <button className="secondary"
+          onClick={()=>dialog.current.close()}>
+          Close ×
+        </button>
+      </div>
+
+      {detail?.comparison
+        ? detail.comparison.map((n:string)=>{
+            const c = courses.find(x=>x.name===n);
+            return c && <div className="card" key={n}
+              style={{marginBottom:12}}>
+              {courseInfo(c)}
+            </div>;
+          })
+        : detail && <>
+            {courseInfo(detail)}
+            <button className="primary"
+              style={{marginTop:18}}
+              onClick={()=>favorite(detail.name)}>
+              {favorites.includes(detail.name)
+                ?"★ Saved":"Save Course"}
+            </button>
+          </>
+      }
+    </dialog>
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById("root"))
+  .render(<App/>);
+
+</script>
+
+<script>
+  try {
+    const source = document.getElementById("app-source").textContent;
+    const compiled = Babel.transform(source, {
+      filename:"app.tsx",
+      presets:["react","typescript"]
+    }).code;
+
+    const script = document.createElement("script");
+    script.textContent = compiled;
+    document.body.appendChild(script);
+  } catch (error) {
+    document.getElementById("root").textContent =
+      "Unable to load website: "+error.message;
+  }
+</script>
+</body>
+</html>
